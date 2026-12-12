@@ -7,4 +7,4 @@ Street races, a page for your favorites and a speedometer of Octane's own. For G
 
 **Install or update:** download `Octane-1.1.0.zip` below, close the game and follow `INSTALL.txt` inside. Your settings and saves are kept. jaxe needs the files in different folders from other emulators.
 
-Most of Octane was made by ACDevkit and the Kerosene contributors: see the [credits](https://github.com/Nihtmaere/Octane#credits). MIT licence. Please report Octane's problems here, not to the Kerosene team.
+Please report Octane's problems here, not to the Kerosene team.
