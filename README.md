@@ -4,6 +4,14 @@
     <img src="art/octane-logo-on-light.svg" alt="Octane" width="60%">
   </picture>
 </p>
+<p align="center">
+  <a href="https://github.com/Nihtmaere">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="art/by-nihtmaere.svg">
+      <img src="art/by-nihtmaere-on-light.svg" alt="by Nihtmaere" width="190">
+    </picture>
+  </a>
+</p>
 
 # Octane
 

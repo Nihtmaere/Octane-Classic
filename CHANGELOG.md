@@ -5,6 +5,14 @@ Octane is based on Kerosene by ACDevkit: the entries from 0.11.0-alpha down are 
 Versions follow MAJOR.MINOR.PATCH with a tag while in development (`-alpha`, `-beta`). The version lives in
 `src/version.h`; bump it and add an entry here for every build you hand out.
 
+## Octane 1.1.1 (not released yet, based on Kerosene 0.11.0-alpha)
+
+**Octane's banner carries Nihtmaere's own tag.**
+
+Changed
+- **The banner's "made by Nihtmaere" is now a small logo** (`Kerosene\made_by.png`). Without the file it's text as before, and
+  `show_site=0` in a theme still hides it.
+
 ## Octane 1.1.0 (2026-12-12, based on Kerosene 0.11.0-alpha)
 
 **Street races, a page for your favorites and a speedometer of Octane's own.** Checked in game (under jaxe).

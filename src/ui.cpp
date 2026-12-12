@@ -1675,6 +1675,16 @@ int logoTex() {
     }
     return g_logo;
 }
+// Nihtmaere's credit tag, bottom left in the banner; without the file the same words are drawn as text.
+int g_madeBy = -2;
+float g_madeByAspect = 0.f;
+int madeByTex() {
+    if (g_madeBy == -2) {
+        g_madeByAspect = pngAspect(util::dataDir() + L"made_by.png");
+        g_madeBy = g_madeByAspect > 0.f ? loadTexture("made_by.png") : -1;
+    }
+    return g_madeBy;
+}
 int titleTex(Menu& m) {
     if (m.tex == -2) m.tex = m.image.empty() ? -1 : loadTexture("titles\\" + m.image + ".png");
     return m.tex;
@@ -2354,7 +2364,10 @@ void drawMenu() {
         text("v" OCTANE_VERSION, x + w - PX(12), y + th::BannerH - PY(17), th::TextFooter - 0.001f, verCol, 2);
     }
     // Who makes Octane, bottom left opposite the version, on every theme (show_site=0 in a theme file hides it).
-    if (g_look.site) {
+    if (const int tag = g_look.site ? madeByTex() : -1; tag >= 0) {
+        const float gh = th::BannerH * 0.21f, gw = gh * g_madeByAspect * (g_winH / g_winW);
+        drawImage(tag, SnapX(x + PX(10)), SnapY(y + th::BannerH - gh - PY(5)), gw, gh, g_alpha);
+    } else if (g_look.site) {
         const float sx = SnapX(x + PX(12)), sy = SnapY(y + th::BannerH - PY(17)), sz = th::TextFooter - 0.001f;
         text("made by Nihtmaere", sx + PX(1), sy + PY(1), sz, 0x00000090, 0);  // a shadow, so it reads on any banner
         text("made by Nihtmaere", sx, sy, sz, WithA(th::TextDim, 0xC0), 0);
