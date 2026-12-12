@@ -1,4 +1,4 @@
-OCTANE 1.1.0
+OCTANE 1.1.1
 A story-mode menu for GTA VI, made by Nihtmaere. Based on Kerosene by ACDevkit (MIT).
 https://github.com/Nihtmaere/Octane
 

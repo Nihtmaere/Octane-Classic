@@ -4,11 +4,12 @@
 #pragma once
 
 #define OCTANE_NAME             "Octane"
-#define OCTANE_VERSION          "1.1.0"         // Octane's own version: shown in the menu, compared by the update check
+#define OCTANE_VERSION          "1.1.1"         // Octane's own version: shown in the menu, compared by the update check
 
 // The version whose markNew() rows show the NEW tag. The simulator sets Kerosene's "0.11.0" to check the tags on its rows.
+// 1.1.1 adds no rows, so 1.1.0's keep their tags for whoever updates from before it. Back to OCTANE_VERSION with the next new rows.
 #ifndef OCTANE_NEW_VERSION
-#define OCTANE_NEW_VERSION      OCTANE_VERSION
+#define OCTANE_NEW_VERSION      "1.1.0"
 #endif
 
 #define KEROSENE_NAME           "Kerosene"
