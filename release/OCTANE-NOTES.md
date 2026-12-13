@@ -1,10 +1,8 @@
-A Mod Shop, saved vehicles and every version of every car. For GTA VI 1.0.2.1, story mode, based on [Kerosene](https://github.com/ACDevkit/Kerosene) 0.11.1 by ACDevkit, which brings all of this.
+A Mod Shop, saved vehicles and stronger brakes. For GTA VI 1.0.2.1, story mode, based on [Kerosene](https://github.com/ACDevkit/Kerosene) 0.11.1 by ACDevkit.
 
 **New**
-- **Mod Shop:** every slot of the vehicle you're in and every part the game lists for it, with Full Upgrade, Random Look and Back to Stock.
-- **Wheels & Tires:** rims, tires, sizes, camber, ride height and Bulletproof Tires.
+- **Mod Shop:** upgrades, body parts, wheels, liveries and tints. Left / Right changes a part on your car at once, with Full Upgrade and Back to Stock.
 - **Saved Vehicles:** save a vehicle exactly as it is and spawn it again any time, up to 200.
-- **Every version of every vehicle:** press Right on a vehicle in the Spawner.
 - **Brake Power:** stronger brakes, in Vehicle > Performance.
 
 **Fixed**

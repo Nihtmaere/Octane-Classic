@@ -18,8 +18,7 @@ int g_place = 0;        // 0 Beside You (Kerosene's own clearance search), 1 On 
 int g_limit = 20;       // Despawn Previous off: the most spawned vehicles kept (the oldest goes first)
 Vehicle g_last;
 std::vector<Vehicle> g_spawned;  // what this spawner made that may still exist, oldest first
-int g_catMenu = -1, g_searchMenu = -1, g_versionsMenu = -1;
-uint64_t g_versionsKey = 0;  // the model the Versions page lists
+int g_catMenu = -1, g_searchMenu = -1;
 int g_cat = 0;
 std::string g_lastName;
 double g_nextPrune = 0;
@@ -764,11 +763,7 @@ void addModelItems(ui::Menu& menu, const std::vector<int>& idx, const std::strin
             const vpresets::Setup s = vpresets::decode(setup);
             pretty = !s.name.empty() && m.category != "Captured" ? variantName(m.name, s, s.name) : s.name.empty() ? util::fmt("%s (captured version)", pretty.c_str()) : s.name;
         }
-        menu.action(pretty, modelDesc(m) + "  " + i18n::tr("Right: every version of it."), [key, pretty, setup] { spawn(key, pretty, setup); })
-            .right([key] {
-                g_versionsKey = key;
-                ui::push(g_versionsMenu);
-            }, "Versions");
+        menu.action(pretty, modelDesc(m), [key, pretty, setup] { spawn(key, pretty, setup); });
         if (m.state < 0) menu.na();
     }
 }
@@ -890,38 +885,6 @@ int buildSpawner() {
     remember::keep("despawn_previous", &g_despawnPrev);
     remember::keep("no_key_needed", &vnokey::enabled());
     remember::keep("show_rejected", &g_showRejected);
-    // Versions (0.11.1): every kit of a model and every preset of each, from the game files (data\vehicle_parts.txt). A
-    // kit is a version the game sells (Police Lowline, Stanier G2 Taxi...); its presets differ by paint, trim, livery or
-    // department. Reached with Right on any vehicle in the lists.
-    g_versionsMenu = ui::create("Versions", "vehicle_spawner");
-    ui::get(g_versionsMenu).remember = false;
-    ui::get(g_versionsMenu).rebuild = [](ui::Menu& m) {
-        const models::Model* mm = models::find(models::VEHICLES, g_versionsKey);
-        if (!mm) { m.info("No vehicle", "Press Right on a vehicle in the Spawner's lists."); return; }
-        const std::string title = models::vehicleName(g_versionsKey).empty() ? models::vehicleName(*mm) : models::vehicleName(g_versionsKey);
-        m.title = title;
-        const uint64_t key = g_versionsKey;
-        const std::string modelName = mm->name;
-        m.action(util::fmt(i18n::tr("%s (as the game makes it)").c_str(), title.c_str()), "The plain vehicle: the game picks its "
-                 "paint and trim.", [key, title] { spawn(key, title); });
-        const std::vector<vshop::Kit>& kits = vshop::kitsOf(modelName);
-        int total = 0;
-        for (size_t k = 0; k < kits.size(); ++k) {
-            const vshop::Kit& kit = kits[k];
-            if (kit.presets.empty()) continue;
-            std::string name = kit.name.empty() ? util::fmt(i18n::tr("%s (Version %d)").c_str(), title.c_str(), int(k) + 1) : kit.name;
-            if (k > 0 && name == title) name = util::fmt(i18n::tr("%s (Version %d)").c_str(), title.c_str(), int(k) + 1);
-            for (size_t p = 0; p < kit.presets.size(); ++p) {
-                const std::string label = kit.presets.size() == 1 ? name : util::fmt("%s %d", name.c_str(), int(p) + 1);
-                const std::string setup = vpresets::encode([&] { vpresets::Setup s; s.name = label; s.preset = kit.presets[p]; return s; }());
-                m.action(label, util::fmt(i18n::tr("Preset %d of %d on this version's kit (%08X): the game's own paint, trim, livery and "
-                         "parts for it.").c_str(), int(p) + 1, int(kit.presets.size()), kit.kit), [key, label, setup] { spawn(key, label, setup); });
-                ++total;
-            }
-        }
-        if (!total) m.info("No presets", "The game files list no presets for this vehicle: it has only the plain version.");
-    };
-
     ui::get(id).rebuild = [](ui::Menu& m) {
         m.toggle("Spawn Inside", &g_spawnInside, "Seat you in the driver's seat as soon as it spawns. Off: it appears in the "
                  "nearest clear spot in front of you.")
@@ -990,7 +953,6 @@ int buildOptions() {
     int id = ui::create("Vehicle", "vehicle_options");
     const int speedo = speedometer::buildMenu();
     const int shop = vshop::buildMenu();
-    const int wheels = vshop::wheelsMenu();
     const int saved = vsaved::buildMenu();
     const int autoDrive = vautodrive::buildMenu();
     const int perfM = ui::create("Performance", "vehicle_performance");
@@ -1042,13 +1004,9 @@ int buildOptions() {
             Vector3 r = ENTITY::GET_ENTITY_ROTATION(v, 2);
             ENTITY::SET_ENTITY_ROTATION(v, game::vec(0, 0, r.z), 2, TRUE);
         })
-        .link("Mod Shop", shop, "Every slot the vehicle you're in has and every part the game lists for it, named: engine, "
-              "brakes, gearbox, body kit, rims, tires, liveries, lights, tints, interior... Full Upgrade, Random Look, Back "
-              "to Stock, and parts no shop sells for it.")
-        .markNew("0.11.1")
-        .link("Wheels & Tires", wheels, "Rims and tires, wheel and rim size, width, camber, track width, offset, ride height, "
-              "tire grip, sidewall and tread; Bulletproof Tires.")
-        .markNew("0.11.1")
+        .link("Mod Shop", shop, "Upgrades, body parts, wheels, liveries and tints for the vehicle you're in: Left / Right changes "
+              "a part at once. Full Upgrade, and Back to Stock.")
+        .markNew("1.2.0")
         .link("Saved Vehicles", saved, "Save the vehicle you're in exactly as it is (model, version, paint, wrap, every part, "
               "wheels and tires) and spawn it again any time. 10 slots, up to 200.")
         .val([] { return vsaved::usedText(); })

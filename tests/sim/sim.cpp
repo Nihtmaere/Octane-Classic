@@ -1277,7 +1277,7 @@ static int shopRun() {
     vmods::simCatalogItem(topWing, kSpoiler); vmods::simCatalogItem(raceWing, kSpoiler); vmods::simCatalogItem(s1, kEngine);
     vmods::simHooks([](uint64_t car, uint32_t item) { if (g_simItemSlot.count(item)) g_simFitted[car][g_simItemSlot[item]] = item; },
                     [](uint64_t car) { std::vector<uint32_t> v; for (auto& [s, it] : g_simFitted[car]) if (it) v.push_back(it); return v; });
-    printf("== 0.11.1 Mod Shop\n");
+    printf("== 1.2.0 Mod Shop\n");
     DllMain((HMODULE)0x5000, DLL_PROCESS_ATTACH, nullptr);
     frames(60);
     auto back = [] { tap(VK_BACK); frames(3); };
@@ -1291,7 +1291,7 @@ static int shopRun() {
     g_simFitted[car][kEngine] = s1; g_simFitted[car][kSpoiler] = raceWing; g_simFitted[car][kRims] = rim;
     frames(5);
     CHECK(open("Mod Shop"), "in a car: Mod Shop");
-    CHECK(selectRow("Performance", 40) && selectRow("Body", 40) && selectRow("Wheels & Tires", 40), "its groups: Performance, Body, Wheels & Tires");
+    CHECK(selectRow("Performance", 40) && selectRow("Body", 40) && selectRow("Wheels & Tires", 40) && selectRow("Style", 40), "its pages: Performance, Body, Wheels & Tires, Style");
     size_t n0 = g_notes.size();
     CHECK(press("Full Upgrade"), "Full Upgrade");
     frames(60);
@@ -1301,18 +1301,14 @@ static int shopRun() {
     CHECK(press("Back to Stock"), "Back to Stock");
     frames(60);
     CHECK(g_simFitted[car][kEngine] == s1 && notedSince("Back to Stock: 1 of 1 parts on", n0), "Back to Stock: Stage 1 back on (%08X)", g_simFitted[car][kEngine]);
-    CHECK(open("Body") && open("Spoiler"), "Body > Spoiler");
-    CHECK(selectRow("Race Wing", 20) && selectRow("Drag Wing", 20), "the spoiler page names its parts (Race Wing, Drag Wing)");
-    CHECK(selectRow("Spoiler 1 (factory)", 20), "a part with no name in the game's files: by its slot and place, after the named ones");
-    CHECK(press("Drag Wing"), "Drag Wing");
-    frames(40);
-    CHECK(g_simFitted[car][kSpoiler] == dragWing, "Drag Wing on (%08X)", g_simFitted[car][kSpoiler]);
-    CHECK(open("Every Part in the Game"), "Every Part in the Game");
-    frames(5);
-    CHECK(press("Top Mounted Wing"), "Top Mounted Wing (a part the car's kit doesn't list)");
-    frames(40);
-    CHECK(g_simFitted[car][kSpoiler] == topWing, "a part the kit doesn't list goes on with the game's add (%08X)", g_simFitted[car][kSpoiler]);
-    back(); back(); back(); back();
+    CHECK(open("Body") && selectRow("Spoiler", 20) && !selectRow("Hood", 20), "Body: a row for the spoiler, none for a hood with no parts");
+    selectRow("Spoiler", 20);
+    tap(VK_RIGHT); frames(40);  // Stock (Race Wing) -> Drag Wing: the nameless part isn't offered
+    CHECK(g_simFitted[car][kSpoiler] == dragWing, "Right: Drag Wing on (%08X)", g_simFitted[car][kSpoiler]);
+    tap(VK_RETURN); frames(3);
+    CHECK(selectRow("Drag Wing", 20) && selectRow("Stock: Race Wing", 20), "Select: every choice by name, Stock first");
+    back(); back(); back();
+    g_simFitted[car][kSpoiler] = topWing;  // what the saved vehicle has below
 
     printf("== 0.11.1 Saved Vehicles\n");
     CHECK(open("Saved Vehicles"), "Vehicle > Saved Vehicles");
@@ -1376,13 +1372,11 @@ static int shopRun() {
     g_simCarHealth = 1000.f;
     back(); back();
 
-    printf("== 0.11.1 Every vehicle and every version\n");
+    printf("== 0.11.1 Every vehicle by name\n");
     CHECK(open("Spawner") && open("Vehicle Spawner") && open("Sports"), "Spawner > Vehicle Spawner > Sports");
     CHECK(selectRow("Elegy (1990)", 80) && selectRow("Comet S2", 80), "the game's own names (Elegy (1990), Comet S2), not Elegy / Comet7");
     CHECK(selectRow("Elegy (1990)", 80), "Elegy (1990)");
-    tap(VK_RIGHT); frames(5);
-    CHECK(selectRow("Elegy (1990) 19", 60) && selectRow("Elegy (1990) (as the game makes it)", 60), "Right: its Versions page, all 19 presets of its kit");
-    back(); back();
+    back();
     CHECK(open("Police & Service") && selectRow("Police Rhode", 120) && selectRow("Lifeguard Verus", 120),
           "the kit versions the catalog sells are listed (Police Rhode, Lifeguard Verus)");
     printf("\n%d passed, %d failed\n", g_pass, g_fail);

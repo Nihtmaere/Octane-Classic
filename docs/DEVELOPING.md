@@ -8,7 +8,6 @@ How Kerosene is built and where its data comes from. For install and use, see th
 |---|---|
 | `vehicles.txt`, `peds.txt` | `category|model name` (optional `|0xKEY`). Missing files fall back to a built-in copy. A vehicle's optional 4th column is a version: `name=Police Lowline;presets=0x25A217E7,...` (the game's presets, the next one each spawn; `research/vehicles/NOTES.md`), or `title=` (0.11.1): the game's English name of a plain row, not a version |
 | `vehicle_parts.txt` | the Mod Shop's names (0.11.1, `tools/re/gen_vehicle_data.py`): `S|slot hash|group|name` (196 slots), `P|item hash|name` (13,101 parts), `K|model|kit|name|presets` (every kit of every model, its own first, and their presets) |
-| `vehicle_model_parts.txt` | `model|item,item,...`: each model's parts across all its kits' presets (Mod Shop > Parts for This Vehicle) |
 | `vehicles_saved.ini` | Saved Vehicles (0.11.1): `count=N` (10 to 200), `slot.N=name|model|key|kit|preset|dirt|slot:part,...|part,...` (hex) |
 | `vehicles_captured.txt` | vehicles added with Add Current Vehicle to List: `Captured|model|0xKEY|preset=0x...;items=0x...,...;kind=police` (0.9.2; older ones may still be at the end of `vehicles.txt`) |
 | `bookmarks.txt` | `name|x|y|z|heading` |

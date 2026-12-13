@@ -57,8 +57,8 @@ Kerosene, so keep only one of the two. Don't use Kerosene's updaters: they would
 - **Wardrobe:** the game's whole 6,311-piece catalog for Jason, Lucia and any ped, outfits 1:1, Character Looks, Take
   Off Everything, Body Shape (EXP)
 - **Weapons:** every weapon by name, infinite ammo, explosive / incendiary rounds, one-hit kills, Loadouts
-- **Vehicles:** all 327 models by their real names, every version and preset (police, taxi, lifeguard, special kits), a Mod
-  Shop with every slot and part, Wheels & Tires, Saved Vehicles (1:1, up to 200), repair and performance, Brake Power, custom
+- **Vehicles:** all 327 models by their real names, police, taxi and lifeguard versions, a Mod Shop
+  that changes parts live, Saved Vehicles (1:1, up to 200), repair and performance, Brake Power, custom
   paint, nitrous, Police Siren, Auto Drive, Grip, Vehicle Jump, fuel and keys, no trackers
 - **Spawner:** vehicles, peds and bodyguards that follow you and fight for you
 - **Street Races:** record a route by driving it, then race the clock: checkpoints, laps, splits, best times per vehicle

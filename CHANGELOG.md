@@ -7,19 +7,23 @@ Versions follow MAJOR.MINOR.PATCH with a tag while in development (`-alpha`, `-b
 
 ## Octane 1.2.0 (not released yet, based on Kerosene 0.11.1-alpha)
 
-**Kerosene 0.11.1 comes to Octane: a Mod Shop, Wheels & Tires, Saved Vehicles and every version of every vehicle.** Its own
-notes are under 0.11.1-alpha below, with who made what. None of it is checked in game with Octane yet.
+**A Mod Shop of Octane's own, Saved Vehicles and stronger brakes, on top of Kerosene 0.11.1's fixes.** Kerosene's own notes are
+under 0.11.1-alpha below, with who made what. The Mod Shop's pages aren't checked in game yet.
 
 Added
-- **Mod Shop, Wheels & Tires and Saved Vehicles on the Vehicle page**, and Brake Power in Performance, as they are in Kerosene.
-- **Every version of every vehicle.** Right on a vehicle in the Spawner lists its kits and presets.
-- **Bulletproof Tires is remembered** (Remember My Options).
+- **Mod Shop, on the Vehicle page.** Four short pages: Performance, Body, Wheels & Tires and Style. Left / Right changes a part on
+  your vehicle at once, Select lists every choice, and the first choice is always Stock. Full Upgrade fits the best engine,
+  brakes, gearbox, turbo and intake; Back to Stock undoes everything.
+- **Saved Vehicles**, also on the Vehicle page, as in Kerosene: save the vehicle you're in exactly as it is and spawn it again.
+- **Brake Power**, in Performance, as in Kerosene: 2x to 10x, or a dead stop.
 
 Fixed
 - **Kerosene 0.11.1's fixes:** fewer small hitches, Density None empties the streets, and Heat works during a chase.
 - **Deleting a vehicle keeps trying** for up to a second when someone still sits in it.
 
 Changed
+- **Kerosene 0.11.1's own Mod Shop, Wheels & Tires and Versions pages aren't in Octane.** They listed everything the game has for a
+  car, up to 387 slots and 18,000 parts, most of them internal pieces. Octane's shop shows only the parts with a real name.
 - **Settings are written by a background thread**, so the game doesn't wait for the disk.
 - **Snow is off by default**, also if it was on before. Settings > Appearance > Snow switches it back on.
 - **NEW tags last for a whole 1.2.x series**, and Kerosene 0.11.1's new rows show as new in 1.2.0.
@@ -29,6 +33,9 @@ Known limits
   doesn't include ViceHook: your emulator or Kerosene 0.11.1 brings it.
 
 Developer notes
+- `src/vehshop.cpp`: `kRows` is the shop's list of slots and what each offers, `quality()` decides what counts as a part for sale.
+  Kerosene's fitting, checks and kits stay, as Saved Vehicles uses them. `data/vehicle_model_parts.txt` is gone.
+- `vmods::readable()` checks memory with `ReadProcessMemory`, as `metaped.cpp` does: `VirtualQuery` takes about 3 ms a call under jaxe.
 - `OCTANE_NEW_BASE` (src/version.h) is the Kerosene version whose `markNew()` rows count as new in this series.
 - Remember My Options stays Octane's own, in place of Remember Options. Race and Favorites steps are timed by `perf_log=1` too.
 

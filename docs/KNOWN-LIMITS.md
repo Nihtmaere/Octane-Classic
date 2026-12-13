@@ -6,12 +6,11 @@ marked **N/A**, and say what to use instead.
 - Liveries. Custom paint and nitrous are in Vehicle > Vehicle
   Modifications (Vehicle Mods, since 0.10.2): they fit the game's own mod items with the four-cell fit (vehicle, item, false). Paint is matched to the
   nearest of the game's own paints (about 4,000 in 1.0.2.1), so an exact RGB value can land a shade off. A vehicle with
-  no mod component (some can't be modded) ignores the calls: the menu says so. Mod Shop (0.11.1, build 1.0.2.1 only):
-  Full Upgrade picks the highest "Stage" / "Level" by name, else the last part listed, which may not be the strongest
-  in a slot with many parts. Parts for This Vehicle, Every Part in the Game and Show Every Slot use the game's add
-  routine without the shop's kit check: a part made for another model may not show, or sit in the wrong place. Wheel
-  and tire steps other than wheel size and rim offset are numbered (Width 1, 2...) in the game's order: their values
-  aren't decoded yet. Part names are the game's English ones in every language; the game names only the 11,461 parts its shops sell. A colour without a name shows by its colour and hex, and a model's own part with no name anywhere in the game's files (about 15,900) as its slot and place, "Spoiler 3 (factory)". Saved Vehicles can't save the dirt
+  no mod component (some can't be modded) ignores the calls: the menu says so. Mod Shop (Octane 1.2.0, build 1.0.2.1 only)
+  offers the parts the game has a name for, or numbered in their own slot ("Hood 3"), so some a real shop sells may be missing;
+  rims and tires come from the game's whole list, so one made for another kind of vehicle may look wrong. Full Upgrade picks the
+  highest stage or level by name, else the last part listed. Part names are the game's English ones in every language.
+  Saved Vehicles can't save the dirt
   (no getter in this build) beyond a dirt slot, or a plate's text (no plate natives). Unlimited Nitrous is EXP: its natives come from VISE's static research, not yet
   checked in game here.
 - Police Siren (#126): traffic and NPCs don't pull over for it. A police car's siren is the engine's own code with its

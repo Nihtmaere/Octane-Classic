@@ -229,11 +229,10 @@ namespace vcustom {
 int buildMenu(const std::function<void(ui::Menu&)>& afterPaint = {});  // Vehicle Modifications; afterPaint adds rows after Paint
 void tick(double now);
 }  // namespace vcustom
-// Mod Shop and Wheels & Tires (vehshop.cpp, 0.11.1, from Gamen0ut's #133): every slot of the vehicle you're in, every part
-// the game lists for it, its other kits' parts and every part in the game; names from data\vehicle_parts.txt.
+// Mod Shop (vehshop.cpp; Octane 1.2.0 on Kerosene 0.11.1's fitting, from Gamen0ut's #133): the vehicle you're in, changed part by
+// part; slot and part names from data\vehicle_parts.txt.
 namespace vshop {
 int buildMenu();   // Vehicle > Mod Shop
-int wheelsMenu();  // Vehicle > Wheels & Tires
 void tick(double now);
 std::string slotName(uint32_t slot);
 std::string partName(uint32_t item);
