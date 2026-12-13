@@ -5,7 +5,7 @@ set -e
 cd "$(dirname "$0")"
 VICEHOOK=${VICEHOOK:-../../../vicehook}
 python3 gen_native_db.py "$VICEHOOK/data/natives-1794606036.json"
-g++ -std=c++17 -O1 -w -DOCTANE_NEW_VERSION='"0.11.0"' -Ishim -I"$VICEHOOK/sdk/inc" -I../../src sim.cpp addons_test.cpp bodyshape_test.cpp dump_test.cpp ../../src/*.cpp -o sim
+g++ -std=c++17 -O1 -w -DOCTANE_NEW_VERSION='"0.11.1"' -DOCTANE_NEW_BASE='""' -Ishim -I"$VICEHOOK/sdk/inc" -I../../src sim.cpp addons_test.cpp bodyshape_test.cpp dump_test.cpp ../../src/*.cpp -o sim
 rm -rf run && mkdir -p run/mods/Kerosene && cp -r ../../data/* run/mods/Kerosene/
 KEROSENE_SIM_ROOT="$PWD/run/" ./sim
 # Remember Options (0.10.3): three sessions on one Kerosene folder.
@@ -25,6 +25,9 @@ KEROSENE_SIM_ROOT="$PWD/run_jump/" KEROSENE_SIM_JUMP=1 ./sim
 # Auto Drive and the 0.10.3 hotkeys.
 rm -rf run_drive && mkdir -p run_drive/mods/Kerosene && cp -r ../../data/* run_drive/mods/Kerosene/
 KEROSENE_SIM_ROOT="$PWD/run_drive/" KEROSENE_SIM_DRIVE=1 ./sim
+# Delete Current Vehicle keeps trying (0.11.1, #112).
+rm -rf run_delete && mkdir -p run_delete/mods/Kerosene && cp -r ../../data/* run_delete/mods/Kerosene/
+KEROSENE_SIM_ROOT="$PWD/run_delete/" KEROSENE_SIM_DELETE=1 ./sim
 # NEW tags (0.10.3): two sessions.
 rm -rf run_new && mkdir -p run_new/mods/Kerosene && cp -r ../../data/* run_new/mods/Kerosene/
 KEROSENE_SIM_ROOT="$PWD/run_new/" KEROSENE_SIM_NEW=1 ./sim
@@ -48,3 +51,6 @@ for m in newer:v99.0.0-alpha same:v1.0.0 older:v0.9.0 none: junk:latest off:v99.
   rm -rf run_update && mkdir -p run_update/mods/Kerosene && cp -r ../../data/* run_update/mods/Kerosene/
   KEROSENE_SIM_ROOT="$PWD/run_update/" KEROSENE_SIM_UPDATE="${m%%:*}" KEROSENE_SIM_LATEST="${m#*:}" ./sim
 done
+# Mod Shop, Saved Vehicles, Brake Power, versions (0.11.1).
+rm -rf run_shop && mkdir -p run_shop/mods/Kerosene && cp -r ../../data/* run_shop/mods/Kerosene/
+KEROSENE_SIM_ROOT="$PWD/run_shop/" KEROSENE_SIM_SHOP=1 ./sim

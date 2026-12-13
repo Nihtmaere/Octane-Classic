@@ -41,7 +41,7 @@ in the zip ([also here](release/OCTANE-INSTALL.txt)):
 
 - **jaxe:** `Kerosene.asi` goes in `kerosene-patched`, the `Kerosene` folder in `kerosene\mods`. jaxe overwrites what you
   put straight into `mods`.
-- **Other emulators:** install [Kerosene 0.11.0](https://github.com/ACDevkit/Kerosene/releases/tag/v0.11.0-alpha) first
+- **Other emulators:** install [Kerosene 0.11.1](https://github.com/ACDevkit/Kerosene/releases/tag/v0.11.1-alpha) first
   (Octane runs on its `ViceHook.dll`), then copy both into the same `mods` folder.
 
 The files keep Kerosene's names on purpose: launchers, addons and your saved settings look for them. Octane replaces
@@ -57,8 +57,9 @@ Kerosene, so keep only one of the two. Don't use Kerosene's updaters: they would
 - **Wardrobe:** the game's whole 6,311-piece catalog for Jason, Lucia and any ped, outfits 1:1, Character Looks, Take
   Off Everything, Body Shape (EXP)
 - **Weapons:** every weapon by name, infinite ammo, explosive / incendiary rounds, one-hit kills, Loadouts
-- **Vehicles:** all 327 models plus 20 police and service versions, repair and performance, custom paint, nitrous,
-  Police Siren, Auto Drive, Grip, Vehicle Jump, fuel and keys, no trackers
+- **Vehicles:** all 327 models by their real names, every version and preset (police, taxi, lifeguard, special kits), a Mod
+  Shop with every slot and part, Wheels & Tires, Saved Vehicles (1:1, up to 200), repair and performance, Brake Power, custom
+  paint, nitrous, Police Siren, Auto Drive, Grip, Vehicle Jump, fuel and keys, no trackers
 - **Spawner:** vehicles, peds and bodyguards that follow you and fight for you
 - **Street Races:** record a route by driving it, then race the clock: checkpoints, laps, splits, best times per vehicle
 - **Teleport:** waypoint, undo, saved spots, 1,414 named places, coordinates; always lands on the ground
@@ -105,7 +106,7 @@ trust. Making one takes a single C header and two functions: [docs/ADDONS.md](do
 
 ## Known limits
 
-Liveries and part upgrades, playing a single animation clip and skipping a mission have no known way in the game yet. While
+Plates with your own text, playing a single animation clip and skipping a mission have no known way in the game yet. While
 you play as another model the story can't find Jason or Lucia (use Wear Their Look instead). Cash works on
 game version 1.0.2.1 only. The full list, with reasons: [docs/KNOWN-LIMITS.md](docs/KNOWN-LIMITS.md).
 
@@ -129,9 +130,16 @@ of its own. Nearly everything in it was made by ACDevkit and the people below, f
   [wangziyi12939](https://github.com/wangziyi12939) (#15, CJK wrapping), [NaVAWU](https://github.com/NaVAWU) (#30, addons),
   [woxa99](https://github.com/woxa99) (#20, Vodka, Play as Nearest NPC, Saved Character Looks, Add Cash from $0),
   [Gamen0ut](https://github.com/Gamen0ut) (#54-#59, #62, #67, #70-#72, #109: fuel and keys, Criminal Profile, Focus,
-  Relationship, Wanted Level, locks, Remember Options, Heat, Super Jump, Police Siren, Grip, Vehicle Jump, Key Bindings),
+  Relationship, Wanted Level, locks, Remember Options, Heat, Super Jump, Police Siren, Grip, Vehicle Jump, Key Bindings;
+  #114: Heat during a chase; #133: the game's part lists behind the Mod Shop), [fraustiz](https://github.com/fraustiz)
+  (#128, Full Upgrade and the part lists' method),
+  [nathanielpj90-ctrl](https://github.com/nathanielpj90-ctrl) (#116, #117: the Wear Their Look stutter's diagnosis and first
+  fix, and the nail job that kept Restore from finishing), [GoodSmarts](https://github.com/GoodSmarts) (#124, no guard after a
+  look of your own model), [Syarx](https://github.com/Syarx) (#66, fewer system calls per wardrobe read),
+  [DeVerino-DVR](https://github.com/DeVerino-DVR) (#47: why the menu blacked out the game, and the fix),
   [SixEyedVixen](https://github.com/SixEyedVixen) (#68, health regeneration and armour),
-  [akarakalp](https://github.com/akarakalp) (#94, #92, #51: Auto Drive, hotkeys, Turkish), [urattems](https://github.com/urattems)
+  [akarakalp](https://github.com/akarakalp) (#94, #92, #51, #111, #112: Auto Drive, hotkeys, Turkish,
+  Density None, deleting a vehicle), [urattems](https://github.com/urattems)
   (#80, French), Guilherme (#73, Brazilian Portuguese), [lixiangwuxian](https://github.com/lixiangwuxian) (#35,
   Criminal Profile), [Kyuhl](https://github.com/Kyuhl) (#48, Reveal Map), [Marek-Codex](https://github.com/Marek-Codex)
   (#49, #23: larp keys, Vehicle Mods), [lemonteaau](https://github.com/lemonteaau) (#16, No Ragdoll),
@@ -141,12 +149,19 @@ of its own. Nearly everything in it was made by ACDevkit and the people below, f
   [IAmZT90](https://github.com/IAmZT90) (#76), [xiaomingwa](https://github.com/xiaomingwa) (#89),
   [kleokaye-del](https://github.com/kleokaye-del) (#40), [0x4D6174](https://github.com/0x4D6174) and
   [joe85](https://github.com/joe85) (#41), [gtxyy](https://github.com/gtxyy) (#77, #78), TreehunterAPP (Discord), a
-  Fluxer community user (the Reload Plugins key).
+  Fluxer community user (the Reload Plugins key), [ryleymcc](https://github.com/ryleymcc) (#52), [lol9h](https://github.com/lol9h)
+  (#47), [SgtBlade](https://github.com/SgtBlade) and [BlueRigby](https://github.com/BlueRigby) (#61),
+  [PizzaTimeLOL](https://github.com/PizzaTimeLOL) (#135), [fentmonster](https://github.com/fentmonster) (#108),
+  [Eisbrecher17](https://github.com/Eisbrecher17), [olegend965](https://github.com/olegend965) and
+  [BryanHf2](https://github.com/BryanHf2) (#119), [Gage97022751](https://github.com/Gage97022751) (#123),
+  [kellne](https://github.com/kellne) (#86, vehicle tuning and versions),
+  [Maksim1235678901](https://github.com/Maksim1235678901) (#130, Auto Repair and turrets).
 - Research (no code taken unless noted): [Modmee Character Editor](https://github.com/Modmee/modmee-character-editor)
   (GPL-3.0-or-later, used with permission; KLVS and Z-ROX's research) for Body Shape; SixNG by holdmysocks (body-control
   names); the [Protagonist Swap Mod](https://github.com/Sweet-Victory/protagonist-swap-mod) by Sweet-Victory; VISE by
   letilav0 and [KillianG/gta6-mod-sdk](https://github.com/KillianG/gta6-mod-sdk) (MIT); [VIper](https://github.com/viper-community/viper);
-  [DurtyFree's GTA VI data dumps](https://github.com/DurtyFree/gta-vi-data-dumps); worldsmith by worldsmithh;
+  [DurtyFree's GTA VI data dumps](https://github.com/DurtyFree/gta-vi-data-dumps) (also the check that all 327
+  vehicles are listed); menyoo-dx12 (MIT, the part lists' method, via #128); worldsmith by worldsmithh;
   [first-person-native](https://github.com/ChuangHoward902/first-person-native) (MIT); [openrage](https://github.com/ragetools/openrage)
   (MIT); [oakboat/gta6master](https://github.com/oakboat/gta6master) (MIT); and the emulators' own sources (LarpCity,
   larp-amd, MiniXS, Vodka, larp-dilih, foxhound, kilo-nvidia, darner, Ocean Drive).

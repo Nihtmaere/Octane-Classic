@@ -377,7 +377,7 @@ void buckChange(bool absolute) {
     jobs::post("Changing BuckMe", [amount, absolute] {  // a job: it waits for the game to book it
         int64_t before = 0, after = 0;
         const wallet::Result r = absolute ? wallet::setBank(amount, &before, &after) : wallet::creditBank(amount, &before, &after);
-        if (r != wallet::Result::Ok) return util::notify("BuckMe not changed: %s", wallet::text(r));
+        if (r != wallet::Result::Ok) return util::notify("BuckMe not changed: %s", i18n::tr(wallet::text(r)).c_str());
         if (g_lockBuck) g_lockedBuck = after;
         util::notify("BuckMe %s -> %s. The game's bank screens show it once you open them", money(before).c_str(), money(after).c_str());
         if (after < (absolute ? amount : before + amount)) util::notify("That's all BuckMe holds for now: the game's limit for it grows with the story");
@@ -400,7 +400,7 @@ void addCash() {
         } else if (r == wallet::Result::AtLimit) {
             util::notify("The wallet is already at %s, the most it holds", money(wallet::kWalletCap).c_str());
         } else {
-            util::notify("Cash not changed: %s", wallet::text(r));
+            util::notify("Cash not changed: %s", i18n::tr(wallet::text(r)).c_str());
         }
     });
 }
@@ -412,7 +412,7 @@ void cashChange(bool absolute) {
         util::notify("Cash %s -> %s. The game shows it after your next purchase or shop visit", money(before).c_str(), money(after).c_str());
         if (after < before + amount && !absolute) util::notify("The wallet holds at most %s; bigger purchases come out of your BuckMe account", money(wallet::kWalletCap).c_str());
     }
-    else util::notify("Cash not changed: %s", wallet::text(r));
+    else util::notify("Cash not changed: %s", i18n::tr(wallet::text(r)).c_str());
     if (r == wallet::Result::Ok) noteCashChanged();
 }
 
@@ -864,7 +864,7 @@ int buildMenu(int wardrobeM, int modelChangerM, int animsM) {
         .link("Animations", animsM, "Every scenario animation in the game (dance, smoke, sit, lean, phone, workout...), on you or "
               "the peds around you.")
         .link("First Person", firstPersonM, "The game's own first-person view, also in vehicles (hotkey: Settings > Hotkeys).")
-        .val([] { return std::string(firstperson::on() ? "On" : "Off"); })
+        .val([] { return i18n::tr(firstperson::on() ? "On" : "Off"); })
         .link("Cash & Bank", cashM, "Your wallet and your BuckMe bank balance: see them, add to them, set the wallet.")
         .link("Jason & Lucia", storyM, "Their Criminal Profile, their Relationship, and bringing the other one to you.")
         .link("Unlocks", unlocksM, "Underglow, wheels, weapons and clothes the game keeps for challenges, races and the story: "

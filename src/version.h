@@ -4,20 +4,24 @@
 #pragma once
 
 #define OCTANE_NAME             "Octane"
-#define OCTANE_VERSION          "1.1.1"         // Octane's own version: shown in the menu, compared by the update check
+#define OCTANE_VERSION          "1.2.0"         // Octane's own version: shown in the menu, compared by the update check
 
-// The version whose markNew() rows show the NEW tag. The simulator sets Kerosene's "0.11.0" to check the tags on its rows.
-// 1.1.1 adds no rows, so 1.1.0's keep their tags for whoever updates from before it. Back to OCTANE_VERSION with the next new rows.
+// Rows marked new in this version's series show the NEW tag: markNew("1.2.0") in 1.2.0 and in every 1.2.x. Rows that came in
+// with a newer Kerosene keep its mark, and count too when it's OCTANE_NEW_BASE. The simulator sets Kerosene's own version
+// and no base, to check the tags on its rows.
 #ifndef OCTANE_NEW_VERSION
-#define OCTANE_NEW_VERSION      "1.1.0"
+#define OCTANE_NEW_VERSION      OCTANE_VERSION
+#endif
+#ifndef OCTANE_NEW_BASE
+#define OCTANE_NEW_BASE         "0.11.1"        // "" for a series that brings in no newer Kerosene
 #endif
 
 #define KEROSENE_NAME           "Kerosene"
 #define KEROSENE_VERSION_MAJOR  0
 #define KEROSENE_VERSION_MINOR  11
-#define KEROSENE_VERSION_PATCH  0
+#define KEROSENE_VERSION_PATCH  1
 #define KEROSENE_VERSION_TAG    "alpha"          // "alpha", "beta", "rc1", "" for a release
-#define KEROSENE_VERSION_STRING "0.11.0-alpha"
+#define KEROSENE_VERSION_STRING "0.11.1-alpha"
 
 // The one game build every address-free native id in this plugin was checked against.
 #define KEROSENE_GAME_BUILD     1794606036u      // Xbox Series 1.0.2.1 (game_scarlett_master.exe PE timestamp)
