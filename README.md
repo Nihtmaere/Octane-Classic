@@ -13,13 +13,20 @@
   </a>
 </p>
 
-# Octane
+# Octane Classic
+
+> **This is the old Octane (1.x), and it is no longer updated.** The new one is
+> **[Octane 2](https://github.com/Nihtmaere/Octane)**, a trainer of its own, written from scratch:
+> **[download it here](https://github.com/Nihtmaere/Octane/releases/latest)**. Please report problems
+> [there](https://github.com/Nihtmaere/Octane/issues) too.
+>
+> Moving over? Remove Octane 1.x first, but keep `mods\Kerosene\races.txt`: Octane 2 takes your races from there.
 
 A story-mode menu for **GTA VI**, based on **[Kerosene](https://github.com/ACDevkit/Kerosene)** by ACDevkit (MIT). Offline
 only. Made for **game version 1.0.2.1** (Xbox Series).
 
-Octane is a separate, unofficial project: it isn't made or supported by the Kerosene team. Please report problems with
-Octane here, not to them.
+Octane is a separate, unofficial project: it isn't made or supported by the Kerosene team. Please don't report
+problems with Octane to them.
 
 ## What Octane changes
 
@@ -36,7 +43,7 @@ Everything is in the [changelog](CHANGELOG.md).
 
 ## Install
 
-**[Download the latest release](https://github.com/Nihtmaere/Octane/releases/latest)**, close the game and follow `INSTALL.txt`
+**[Download Octane 1.1.1](https://github.com/Nihtmaere/Octane-Classic/releases/tag/v1.1.1)**, the last of the old ones, close the game and follow `INSTALL.txt`
 in the zip ([also here](release/OCTANE-INSTALL.txt)):
 
 - **jaxe:** `Kerosene.asi` goes in `kerosene-patched`, the `Kerosene` folder in `kerosene\mods`. jaxe overwrites what you
